@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}IT Admin - Dashboard{% endblock %}
+{% block page_breadcrumb %}IT Admin Panel › Dashboard{% endblock %}
+{% block content %}
+<h1 class="mb-3" id="page-heading-dashboard">IT admin dashboard — overview</h1>
+<p class="lead mb-4" id="dashboard-welcome-message">IT Admin Dashboard</p>
+
+<div class="row g-3 mb-4" id="dashboard-summary-row" aria-label="Summary counts of directory users">
+    <div class="col-md-3">
+        <div class="card shadow-sm" id="stat-card-total-users">
+            <div class="card-body">
+                <h2 class="h5 card-title" id="stat-total-users-label">Total Users</h2>
+                <p class="display-6 mb-0" id="stat-total-users-value" aria-label="Total number of users: {{ total_users }}">{{ total_users }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm" id="stat-card-active-users">
+            <div class="card-body">
+                <h2 class="h5 card-title" id="stat-active-users-label">Active Users</h2>
+                <p class="display-6 mb-0" id="stat-active-users-value" aria-label="Number of active users: {{ active_users }}">{{ active_users }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm" id="stat-card-disabled-users">
+            <div class="card-body">
+                <h2 class="h5 card-title" id="stat-disabled-users-label">Disabled Users</h2>
+                <p class="display-6 mb-0" id="stat-disabled-users-value" aria-label="Number of disabled users: {{ disabled_users }}">{{ disabled_users }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm" id="stat-card-licensed-users">
+            <div class="card-body">
+                <h2 class="h5 card-title" id="stat-licensed-users-label">Users With Licenses</h2>
+                <p class="display-6 mb-0" id="stat-licensed-users-value" aria-label="Number of users with an assigned license: {{ users_with_licenses }}">{{ users_with_licenses }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h4 mb-3" id="dashboard-navigation-heading">Quick navigation</h2>
+<ul class="list-unstyled" id="dashboard-nav-list">
+    <li class="mb-2">
+        <a href="{{ url_for('users_list') }}" class="btn btn-outline-primary" id="dashboard-view-all-users-btn"
+           aria-label="Open the list of all directory users">View All Users</a>
+    </li>
+    <li>
+        <a href="{{ url_for('create_user') }}" class="btn btn-outline-primary" id="dashboard-create-new-user-btn"
+           aria-label="Open the form to create a new directory user">Create New User</a>
+    </li>
+</ul>
+{% endblock %}

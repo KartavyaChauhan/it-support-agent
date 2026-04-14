@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}IT Admin - All Users{% endblock %}
+{% block page_breadcrumb %}IT Admin Panel › All users{% endblock %}
+{% block content %}
+<h1 class="mb-3" id="page-heading-users">Browse and search all directory users</h1>
+<p class="text-muted mb-4" id="users-page-description">Use the search field to filter the table by email address, then open a user’s detail page to manage their account.</p>
+
+<form method="get" action="{{ url_for('users_list') }}" class="row g-2 align-items-end mb-4" id="user-search-form" role="search"
+      aria-label="Search users by email address">
+    <div class="col-md-8 col-lg-6">
+        <label for="user-search-input" class="form-label" id="user-search-label">Search by email</label>
+        <input type="search" class="form-control" id="user-search-input" name="search"
+               placeholder="Search by email address"
+               value="{{ search }}"
+               aria-label="Type part or all of a user email address to filter the user list">
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary" id="user-search-submit-btn"
+                aria-label="Apply email search and refresh the user list">Search</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle" id="users-table"
+           aria-label="Table of directory users including name, email, department, status, and license">
+        <caption class="text-muted">Each row lists one user. Email appears in the Email column and in the view-details link.</caption>
+        <thead>
+        <tr id="users-table-header-row">
+            <th scope="col" id="users-col-name">Name</th>
+            <th scope="col" id="users-col-email">Email</th>
+            <th scope="col" id="users-col-department">Department</th>
+            <th scope="col" id="users-col-status">Status</th>
+            <th scope="col" id="users-col-license">License</th>
+            <th scope="col" id="users-col-actions">Actions</th>
+        </tr>
+        </thead>
+        <tbody id="users-table-body">
+        {% for user in users %}
+            <tr id="user-row-{{ user.id }}">
+                <td id="user-cell-name-{{ user.id }}">{{ user.full_name() }}</td>
+                <td id="user-cell-email-{{ user.id }}"><span class="user-email-text">{{ user.email }}</span></td>
+                <td id="user-cell-department-{{ user.id }}">{{ user.department }}</td>
+                <td id="user-cell-status-{{ user.id }}">{{ user.status }}</td>
+                <td id="user-cell-license-{{ user.id }}">{{ user.license_type or '—' }}</td>
+                <td>
+                    <a href="{{ url_for('user_detail', user_id=user.id) }}" class="btn btn-sm btn-outline-secondary"
+                       id="user-detail-link-{{ user.id }}"
+                       aria-label="Open account details for {{ user.email }}">View Details for {{ user.email }}</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr id="users-empty-row">
+                <td colspan="6" class="text-muted" id="users-empty-message">No users match your search.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

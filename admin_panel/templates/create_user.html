@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}IT Admin - Create New User{% endblock %}
+{% block page_breadcrumb %}IT Admin Panel › Create new user{% endblock %}
+{% block content %}
+<h1 class="mb-3" id="page-heading-create-user">Create a new directory user</h1>
+<p class="text-muted mb-4" id="create-user-intro">Fill in every field below. After you submit, a temporary password will be shown in a green message at the top of the next page.</p>
+
+<form method="post" action="{{ url_for('create_user') }}" id="create-user-form" aria-label="Create new directory user form">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label for="first-name-input" class="form-label" id="first-name-label">First name</label>
+            <input type="text" class="form-control" id="first-name-input" name="first_name" required
+                   placeholder="Enter the user's first name"
+                   autocomplete="given-name" aria-required="true"
+                   aria-label="First name — enter the new user’s given name">
+        </div>
+        <div class="col-md-6">
+            <label for="last-name-input" class="form-label" id="last-name-label">Last name</label>
+            <input type="text" class="form-control" id="last-name-input" name="last_name" required
+                   placeholder="Enter the user's last name"
+                   autocomplete="family-name" aria-required="true"
+                   aria-label="Last name — enter the new user’s family name">
+        </div>
+        <div class="col-12">
+            <label for="email-input" class="form-label" id="email-label">Work email address</label>
+            <input type="email" class="form-control" id="email-input" name="email" required
+                   placeholder="name@company.com"
+                   autocomplete="email" aria-required="true"
+                   aria-label="Email — must be unique in the directory">
+        </div>
+        <div class="col-md-6">
+            <label for="department-select" class="form-label" id="department-label">Department</label>
+            <select class="form-select" id="department-select" name="department" required aria-required="true"
+                    aria-label="Department — choose IT, Engineering, Sales, HR, or Marketing">
+                <option value="" selected disabled id="department-placeholder">Select a department</option>
+                <option value="IT" id="department-option-it">IT</option>
+                <option value="Engineering" id="department-option-engineering">Engineering</option>
+                <option value="Sales" id="department-option-sales">Sales</option>
+                <option value="HR" id="department-option-hr">HR</option>
+                <option value="Marketing" id="department-option-marketing">Marketing</option>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label for="role-select" class="form-label" id="role-label">Role</label>
+            <select class="form-select" id="role-select" name="role" required aria-required="true"
+                    aria-label="Role — choose Employee, Manager, or Admin">
+                <option value="" selected disabled id="role-placeholder">Select a role</option>
+                <option value="Employee" id="role-option-employee">Employee</option>
+                <option value="Manager" id="role-option-manager">Manager</option>
+                <option value="Admin" id="role-option-admin">Admin</option>
+            </select>
+        </div>
+        <div class="col-12 d-flex flex-wrap gap-2 align-items-center">
+            <button type="submit" class="btn btn-primary" id="create-user-submit-btn"
+                    aria-label="Submit form and create the new user account">Create New User</button>
+            <a href="{{ url_for('users_list') }}" class="btn btn-outline-secondary" id="create-user-cancel-link"
+               aria-label="Cancel and return to the user list without creating a user">Cancel</a>
+        </div>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}IT Admin - User Details for {{ user.email }}{% endblock %}
+{% block page_breadcrumb %}IT Admin Panel › Users › {{ user.email }}{% endblock %}
+{% block content %}
+<h1 class="mb-3" id="page-heading-user-detail">User account details and actions</h1>
+<p class="text-muted mb-4" id="user-detail-intro">Review this person’s directory profile below. Use the action buttons to reset password, change account status, or assign a license.</p>
+
+<div class="card mb-4" id="user-info-card">
+    <div class="card-body">
+        <h2 class="h5 card-title" id="user-info-section-title">Directory user profile</h2>
+        <ul class="list-unstyled mb-0" id="user-info-list" aria-label="All fields for this user account">
+            <li class="mb-2 py-1 border-bottom" id="field-row-id">
+                <strong id="field-label-id">User ID:</strong>
+                <span id="detail-value-id">{{ user.id }}</span>
+            </li>
+            <li class="mb-2 py-1 border-bottom" id="field-row-name">
+                <strong id="field-label-name">Full name:</strong>
+                <span id="detail-value-name">{{ user.full_name() }}</span>
+            </li>
+            <li class="mb-2 py-1 border-bottom" id="field-row-email">
+                <strong id="field-label-email">Email:</strong>
+                <span id="detail-value-email">{{ user.email }}</span>
+            </li>
+            <li class="mb-2 py-1 border-bottom" id="field-row-department">
+                <strong id="field-label-department">Department:</strong>
+                <span id="detail-value-department">{{ user.department }}</span>
+            </li>
+            <li class="mb-2 py-1 border-bottom" id="field-row-role">
+                <strong id="field-label-role">Role:</strong>
+                <span id="detail-value-role">{{ user.role }}</span>
+            </li>
+            <li class="mb-2 py-1 border-bottom" id="field-row-status">
+                <strong id="field-label-status">Status:</strong>
+                <span id="detail-value-status">{{ user.status|capitalize }}</span>
+            </li>
+            <li class="mb-2 py-1 border-bottom" id="field-row-license">
+                <strong id="field-label-license">License:</strong>
+                <span id="detail-value-license">{{ user.license_type or 'None' }}</span>
+            </li>
+            <li class="mb-2 py-1 border-bottom" id="field-row-created">
+                <strong id="field-label-created">Created:</strong>
+                <span id="detail-value-created">{{ user.created_at }}</span>
+            </li>
+            <li class="mb-0 py-1" id="field-row-updated">
+                <strong id="field-label-updated">Updated:</strong>
+                <span id="detail-value-updated">{{ user.updated_at }}</span>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<h2 class="h5 mb-3" id="user-actions-heading">Account actions</h2>
+<p class="text-muted small mb-3" id="user-actions-help">Each button performs one operation on <strong>{{ user.email }}</strong>.</p>
+
+<div class="d-flex flex-wrap gap-3 mb-4" id="user-actions-container" aria-label="Post forms to change this user account">
+
+    <form method="post" action="{{ url_for('reset_password', user_id=user.id) }}" id="reset-password-form"
+          aria-label="Reset password for {{ user.email }}">
+        <button type="submit" class="btn btn-warning text-dark" id="reset-password-btn"
+                aria-label="Generate a new random password for {{ user.email }}">Reset Password for {{ user.email }}</button>
+    </form>
+
+    {% if user.status == 'active' %}
+    <form method="post" action="{{ url_for('disable_user', user_id=user.id) }}" id="disable-account-form"
+          aria-label="Disable login for {{ user.email }}">
+        <button type="submit" class="btn btn-danger" id="disable-account-btn"
+                aria-label="Disable the account for {{ user.email }}">Disable Account for {{ user.email }}</button>
+    </form>
+    {% endif %}
+
+    {% if user.status == 'disabled' %}
+    <form method="post" action="{{ url_for('enable_user', user_id=user.id) }}" id="enable-account-form"
+          aria-label="Re-enable account for {{ user.email }}">
+        <button type="submit" class="btn btn-success" id="enable-account-btn"
+                aria-label="Enable the account for {{ user.email }}">Enable Account for {{ user.email }}</button>
+    </form>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('assign_license', user_id=user.id) }}"
+          class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-end gap-2 flex-wrap border rounded p-3 bg-white shadow-sm"
+          id="assign-license-form" aria-label="Assign a license type to {{ user.email }}">
+        <div class="flex-grow-1" style="min-width: 12rem;">
+            <label for="license-type-select" class="form-label fw-semibold" id="assign-license-label">Select License Type</label>
+            <select class="form-select" id="license-type-select" name="license_type"
+                    aria-label="Select license type for {{ user.email }} — Basic, Pro, or Enterprise">
+                <option value="Basic" {% if user.license_type == 'Basic' %}selected{% endif %}>Basic</option>
+                <option value="Pro" {% if user.license_type == 'Pro' %}selected{% endif %}>Pro</option>
+                <option value="Enterprise" {% if user.license_type == 'Enterprise' %}selected{% endif %}>Enterprise</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary align-self-stretch align-self-sm-end" id="assign-license-btn"
+                aria-label="Save selected license for {{ user.email }}">Assign License to {{ user.email }}</button>
+    </form>
+</div>
+
+<p class="mb-0">
+    <a href="{{ url_for('users_list') }}" id="back-to-users-link"
+       aria-label="Return to the full user list without saving">← Back to all users</a>
+</p>
+{% endblock %}
